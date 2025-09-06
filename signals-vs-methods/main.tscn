@@ -1,0 +1,35 @@
+[gd_scene load_steps=5 format=3 uid="uid://c2gep7vkj2veh"]
+
+[ext_resource type="Script" uid="uid://dv66dfio7e71q" path="res://gdscript_listener.gd" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://cr5isqa3xnkjn" path="res://gdscript_emitter.gd" id="2_0xm2m"]
+[ext_resource type="Script" uid="uid://rmlw0jrhgwhc" path="res://CSharpListener.cs" id="3_1bvp3"]
+[ext_resource type="Script" uid="uid://ckq7cpyloipqk" path="res://CSharpEmitter.cs" id="4_lquwl"]
+
+[node name="Main" type="Node"]
+
+[node name="GDScriptListener" type="Node" parent="."]
+script = ExtResource("1_ig7tw")
+metadata/_custom_type_script = "uid://dv66dfio7e71q"
+
+[node name="GDScriptEmitter" type="Node" parent="GDScriptListener" node_paths=PackedStringArray("listener")]
+script = ExtResource("2_0xm2m")
+listener = NodePath("..")
+metadata/_custom_type_script = "uid://cr5isqa3xnkjn"
+
+[node name="CSharpListener" type="Node" parent="."]
+script = ExtResource("3_1bvp3")
+metadata/_custom_type_script = "uid://rmlw0jrhgwhc"
+
+[node name="CSharpEmitter" type="Node" parent="CSharpListener" node_paths=PackedStringArray("_listener")]
+script = ExtResource("4_lquwl")
+_listener = NodePath("..")
+metadata/_custom_type_script = "uid://ckq7cpyloipqk"
+
+[node name="RustListener" type="RustListener" parent="."]
+
+[node name="RustEmitter" type="RustEmitter" parent="RustListener" node_paths=PackedStringArray("listener")]
+listener = NodePath("..")
+iterations = 10000000
+
+[connection signal="emitted" from="GDScriptListener/GDScriptEmitter" to="GDScriptListener" method="_on_gd_script_emitter_emitted"]
+[connection signal="Emitted" from="CSharpListener/CSharpEmitter" to="CSharpListener" method="_OnCSharpEmitterEmitted"]
