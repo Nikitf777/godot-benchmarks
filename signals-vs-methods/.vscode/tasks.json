@@ -1,0 +1,72 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "build-all",
+			"dependsOn": [
+				"cargo-build",
+				"dotnet-build",
+			],
+		},
+		{
+			"label": "cargo-build",
+			"command": "cargo",
+			"type": "process",
+			"args": [
+				"build",
+				"--manifest-path",
+				"${workspaceFolder}/rust/Cargo.toml",
+			],
+		},
+		{
+			"label": "dotnet-build",
+			"command": "dotnet",
+			"type": "process",
+			"args": [
+				"build",
+			],
+			"dependsOn": "dotnet-format",
+			"problemMatcher": "$msCompile",
+			"presentation": {
+				"echo": true,
+				"reveal": "silent",
+				"focus": false,
+				"panel": "shared",
+				"showReuseMessage": true,
+				"clear": false,
+			},
+		},
+		{
+			"label": "dotnet-format",
+			"command": "dotnet",
+			"type": "process",
+			"args": [
+				"tool",
+				"run",
+				"dotnet-format",
+			],
+			"dependsOn": "dotnet-tool-restore",
+		},
+		{
+			"label": "dotnet-tool-restore",
+			"command": "dotnet",
+			"type": "process",
+			"args": [
+				"tool",
+				"restore",
+			],
+			"dependsOn": "dotnet-tool-install",
+		},
+		{
+			"label": "dotnet-tool-install",
+			"command": "dotnet",
+			"type": "process",
+			"args": [
+				"tool",
+				"install",
+				"dotnet-format",
+				"--create-manifest-if-needed",
+			],
+		},
+	],
+}
